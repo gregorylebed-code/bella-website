@@ -1,10 +1,8 @@
 import Clouds from "./Clouds";
 import Rainbow from "./Rainbow";
 import NavBar from "./NavBar";
-import Guestbook from "./Guestbook";
+import EmailSignup from "./EmailSignup";
 import { siteName, tagline, youtubeChannelUrl, youtubeChannelName } from "./content";
-
-export const dynamic = "force-dynamic";
 
 export default function Home() {
   return (
@@ -36,7 +34,7 @@ export default function Home() {
 
       <NavBar />
 
-      <Guestbook />
+      <EmailSignup />
 
       <footer className="relative z-10 text-center py-8 text-blue-600 font-medium">
         Made with love by Bella
