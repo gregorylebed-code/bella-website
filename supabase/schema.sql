@@ -16,21 +16,9 @@ create table if not exists email_signups (
 alter table messages enable row level security;
 alter table email_signups enable row level security;
 
--- Anyone can read the message board
-create policy "public can read messages"
-  on messages for select
-  using (true);
-
--- Anyone can post a message
-create policy "public can insert messages"
-  on messages for insert
-  with check (true);
-
--- Admin page needs to delete messages. The app itself gates this
--- behind the admin password cookie (see src/app/admin/actions.ts).
-create policy "public can delete messages"
-  on messages for delete
-  using (true);
+-- The guestbook (messages table) is retired: no public policies, so the
+-- anon key cannot read or write it. See
+-- supabase/migrations/20261217000000_retire_guestbook.sql.
 
 -- Anyone can submit their email (no read access for the public)
 create policy "public can insert email signups"

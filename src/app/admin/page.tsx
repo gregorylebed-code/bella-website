@@ -4,7 +4,6 @@ import NavBar from "../NavBar";
 import EmptyState from "../EmptyState";
 import { supabase } from "@/lib/supabase";
 import { login, logout, answerQuestion } from "./actions";
-import DeleteMessageButton from "./DeleteMessageButton";
 
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
@@ -58,14 +57,10 @@ export default async function AdminPage() {
 }
 
 async function AdminData() {
-  const [{ data: emails }, { data: messages }, { data: questions }] = await Promise.all([
+  const [{ data: emails }, { data: questions }] = await Promise.all([
     supabase
       .from("email_signups")
       .select("email, created_at")
-      .order("created_at", { ascending: false }),
-    supabase
-      .from("messages")
-      .select("id, name, message, created_at")
       .order("created_at", { ascending: false }),
     supabase
       .from("questions")
@@ -108,29 +103,6 @@ async function AdminData() {
                 </li>
               ))}
             </ul>
-          </div>
-        )}
-      </div>
-
-      <div>
-        <h3 className="heading-font text-2xl font-bold mb-4">
-          Guestbook Messages ({messages?.length ?? 0})
-        </h3>
-        {!messages || messages.length === 0 ? (
-          <EmptyState text="No messages yet." />
-        ) : (
-          <div className="flex flex-col gap-3">
-            {messages.map((m) => (
-              <div key={m.id} className="card p-4 flex justify-between items-start gap-4">
-                <div>
-                  <p className="leading-relaxed">{m.message}</p>
-                  <p className="text-sm text-foreground/60 font-medium mt-2">
-                    — {m.name} · {new Date(m.created_at).toLocaleDateString()}
-                  </p>
-                </div>
-                <DeleteMessageButton id={m.id} />
-              </div>
-            ))}
           </div>
         )}
       </div>

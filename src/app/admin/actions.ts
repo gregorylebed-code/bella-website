@@ -28,24 +28,6 @@ async function isAdmin() {
   return cookieStore.get("bella-admin")?.value === process.env.ADMIN_PASSWORD;
 }
 
-export async function deleteMessage(formData: FormData) {
-  if (!(await isAdmin())) return;
-
-  const id = String(formData.get("id") ?? "");
-
-  if (!id) return;
-
-  const { error } = await supabase.from("messages").delete().eq("id", id);
-
-  if (error) {
-    console.error("deleteMessage failed:", error.message);
-    throw new Error(`Could not delete message: ${error.message}`);
-  }
-
-  revalidatePath("/admin");
-  revalidatePath("/");
-}
-
 export async function answerQuestion(formData: FormData) {
   if (!(await isAdmin())) return;
 
